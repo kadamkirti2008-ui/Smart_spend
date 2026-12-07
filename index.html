@@ -1,0 +1,226 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SmartSpend</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <header>
+    <div class="brand">Smart<span>Spend</span></div>
+    <button id="logoutBtn" class="text-button hidden" type="button">Log out</button>
+  </header>
+
+  <main>
+    <section id="welcomePage" class="screen">
+      <div class="welcome card">
+        <div class="coin">₹</div>
+        <p class="eyebrow">YOUR MONEY, YOUR CONTROL</p>
+        <h1>Spend smart.<br><span>Save better.</span></h1>
+        <p class="muted">Manage your pocket money, income, expenses and monthly budget.</p>
+        <button id="getStartedBtn" class="primary full" type="button">Get Started</button>
+        <p id="welcomeMessage" class="message"></p>
+      </div>
+    </section>
+
+    <section id="authPage" class="screen hidden">
+      <div class="card form-card">
+        <button id="backBtn" class="text-button" type="button">← Back</button>
+        <h2 id="authTitle">Create account</h2>
+        <p class="muted" id="authDescription">Start managing your money.</p>
+
+        <form id="signupForm">
+          <label>Full name</label>
+          <input id="fullName" required placeholder="Your name">
+
+          <label>Email</label>
+          <input id="signupEmail" type="email" required placeholder="Email address">
+
+          <label>Password</label>
+          <input id="signupPassword" type="password" minlength="6" required placeholder="At least 6 characters">
+
+          <label>Account type</label>
+          <select id="accountType">
+            <option value="student">Student</option>
+            <option value="working">Working / Office</option>
+            <option value="other">Other</option>
+          </select>
+
+          <label id="incomeLabel">Monthly pocket money (₹)</label>
+          <input id="monthlyIncome" type="number" min="0" step="0.01" required placeholder="Amount">
+
+          <button class="primary full" type="submit">Create Account</button>
+        </form>
+
+        <form id="loginForm" class="hidden">
+          <label>Email</label>
+          <input id="loginEmail" type="email" required placeholder="Email address">
+
+          <label>Password</label>
+          <input id="loginPassword" type="password" required placeholder="Password">
+
+          <button class="primary full" type="submit">Log In</button>
+        </form>
+
+        <p id="authMessage" class="message" aria-live="polite"></p>
+        <p class="switch-line">
+          <span id="switchText">Already have an account?</span>
+          <button id="switchBtn" class="text-button" type="button">Log in</button>
+        </p>
+      </div>
+    </section>
+
+    <section id="appPage" class="hidden">
+      <div class="heading">
+        <p class="eyebrow">SMARTSPEND DASHBOARD</p>
+        <h2 id="greeting">Hello!</h2>
+        <p class="muted" id="accountInfo"></p>
+      </div>
+
+      <section id="homePage" class="app-page">
+        <div class="stats">
+          <div class="stat income">
+            <small id="incomeLabelCard">Monthly income</small>
+            <strong id="incomeTotal">₹0</strong>
+          </div>
+          <div class="stat expense">
+            <small>Monthly expenses</small>
+            <strong id="expenseTotal">₹0</strong>
+          </div>
+          <div class="stat balance">
+            <small>Remaining balance</small>
+            <strong id="balanceTotal">₹0</strong>
+          </div>
+          <div class="stat budget">
+            <small>Monthly budget</small>
+            <strong id="budgetTotal">Not set</strong>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="row-between">
+            <h3>Income vs Expenses</h3>
+            <strong id="ratioText">0%</strong>
+          </div>
+          <div class="progress"><div id="ratioBar"></div></div>
+          <p class="muted" id="ratioInfo">Your monthly spending ratio.</p>
+          <p id="budgetAlert" class="alert hidden"></p>
+        </div>
+
+        <div class="card">
+          <h3>Quick actions</h3>
+          <div class="actions">
+            <button data-open="expensePage" type="button">＋<span>Add Expense</span></button>
+            <button data-open="budgetPage" type="button">₹<span>Add Budget</span></button>
+            <button data-open="incomePage" type="button">↗<span>Add Income</span></button>
+            <button data-open="reportPage" type="button">▤<span>Monthly Report</span></button>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="row-between">
+            <h3>Recent transactions</h3>
+            <button class="text-button" data-open="historyPage" type="button">View all</button>
+          </div>
+          <div id="recentList"></div>
+        </div>
+      </section>
+
+      <section id="expensePage" class="app-page hidden">
+        <div class="card">
+          <button class="text-button" data-open="homePage" type="button">← Dashboard</button>
+          <h2>Add Expense</h2>
+          <form id="expenseForm">
+            <label>Expense name</label>
+            <input id="expenseTitle" required placeholder="e.g. Lunch">
+            <label>Category</label>
+            <select id="expenseCategory">
+              <option>Food</option>
+              <option>Fast Food</option>
+              <option>Clothes</option>
+              <option>Beauty Products</option>
+              <option>Travel</option>
+              <option>Education</option>
+              <option>Shopping</option>
+              <option>Other</option>
+            </select>
+            <label>Amount (₹)</label>
+            <input id="expenseAmount" type="number" min="0.01" step="0.01" required>
+            <label>Date</label>
+            <input id="expenseDate" type="date" required>
+            <button class="primary full" type="submit">Save Expense</button>
+          </form>
+          <p id="expenseMessage" class="message"></p>
+        </div>
+      </section>
+
+      <section id="budgetPage" class="app-page hidden">
+        <div class="card">
+          <button class="text-button" data-open="homePage" type="button">← Dashboard</button>
+          <h2>Monthly Budget</h2>
+          <form id="budgetForm">
+            <label>Budget name</label>
+            <input id="budgetTitle" value="Monthly Budget" required>
+            <label>Budget amount (₹)</label>
+            <input id="budgetAmount" type="number" min="0.01" step="0.01" required>
+            <label>Date in this month</label>
+            <input id="budgetDate" type="date" required>
+            <button class="primary full" type="submit">Save Budget</button>
+          </form>
+          <p id="budgetMessage" class="message"></p>
+        </div>
+      </section>
+
+      <section id="incomePage" class="app-page hidden">
+        <div class="card">
+          <button class="text-button" data-open="homePage" type="button">← Dashboard</button>
+          <h2>Add Extra Income</h2>
+          <form id="incomeForm">
+            <label>Income source</label>
+            <input id="incomeTitle" required placeholder="e.g. Part-time work">
+            <label>Amount (₹)</label>
+            <input id="incomeAmount" type="number" min="0.01" step="0.01" required>
+            <label>Date</label>
+            <input id="incomeDate" type="date" required>
+            <button class="primary full" type="submit">Save Income</button>
+          </form>
+          <p id="incomeMessage" class="message"></p>
+        </div>
+      </section>
+
+      <section id="reportPage" class="app-page hidden">
+        <div class="card">
+          <button class="text-button" data-open="homePage" type="button">← Dashboard</button>
+          <h2>Monthly Report</h2>
+          <p class="muted" id="reportMonth"></p>
+          <div class="report-row"><span>Starting income</span><strong id="rBase">₹0</strong></div>
+          <div class="report-row"><span>Extra income</span><strong id="rExtra">₹0</strong></div>
+          <div class="report-row"><span>Total income</span><strong id="rIncome">₹0</strong></div>
+          <div class="report-row"><span>Total expenses</span><strong id="rExpense">₹0</strong></div>
+          <div class="report-row"><span>Remaining balance</span><strong id="rBalance">₹0</strong></div>
+          <div class="report-row"><span>Expense ratio</span><strong id="rRatio">0%</strong></div>
+        </div>
+      </section>
+
+      <section id="historyPage" class="app-page hidden">
+        <div class="card">
+          <button class="text-button" data-open="homePage" type="button">← Dashboard</button>
+          <h2>Transaction History</h2>
+          <div id="historyList"></div>
+        </div>
+      </section>
+
+      <nav class="bottom-nav">
+        <button class="nav active" data-open="homePage" type="button">⌂<span>Home</span></button>
+        <button class="nav" data-open="expensePage" type="button">＋<span>Expense</span></button>
+        <button class="nav" data-open="budgetPage" type="button">₹<span>Budget</span></button>
+        <button class="nav" data-open="historyPage" type="button">▤<span>History</span></button>
+      </nav>
+    </section>
+  </main>
+</body>
+</html>
