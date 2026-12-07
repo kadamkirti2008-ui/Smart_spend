@@ -1,0 +1,12 @@
+
+{
+  "name": "Smart Spend",
+  "short_name": "Smart Spend",
+  "description": "A smart expense and budget tracker for students and employees.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#ffffff",
+  "theme_color": "#172554"
+}
